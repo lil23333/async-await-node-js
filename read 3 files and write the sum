@@ -1,0 +1,21 @@
+import * as fs from 'fs';
+import * as path from 'path';
+import {promises as promises} from "fs";
+
+async function f1 () {
+try {
+    let files = ['folder1/text1.txt','folder1/text2.txt',
+        'folder1/text3.txt'];
+        let datas = [];
+
+        for (let file of files) {
+            datas.push(await fs.promises.readFile(file,'utf8'));
+        }
+        let result = datas.reduce((a,b)=> (+a+ +b),0);
+        await fs.promises.writeFile('folder1/readme.txt', result.toString());
+} catch (err) {
+    console.error('error')
+}
+}
+
+f1 ()
